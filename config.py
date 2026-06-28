@@ -31,4 +31,7 @@ RUBROS = [
     "otros",
 ]
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "gastos.db")
+# Ubicación de la base de datos. En local usa un archivo en el proyecto;
+# en Railway se apunta a un disco persistente vía la variable DB_PATH
+# (ej: DB_PATH=/data/gastos.db) para que los gastos no se borren al redeploy.
+DB_PATH = os.getenv("DB_PATH", os.path.join(os.path.dirname(__file__), "gastos.db"))

@@ -52,4 +52,19 @@ Andá a tu bot en Telegram, mandale `/start` y empezá a cargar gastos.
 - [ ] Notas de voz (transcribir audio → mismo flujo)
 - [ ] Fotos de tickets (leer monto/comercio con visión)
 - [ ] Resumen automático fin de mes
-- [ ] Deploy 24/7 en un hosting
+
+## Deploy 24/7 en Railway
+
+El repo ya está listo para Railway (`Procfile`, `.python-version`).
+
+1. Entrá a https://railway.app y logueate con GitHub.
+2. **New Project → Deploy from GitHub repo →** elegí `bot-gastos`.
+3. En **Variables**, cargá las mismas claves del `.env`:
+   `TELEGRAM_TOKEN`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `ALLOWED_USER_ID`.
+4. Para que los gastos persistan, agregá un **Volume** montado en `/data` y
+   seteá la variable `DB_PATH=/data/gastos.db`.
+5. Railway arranca el proceso `worker` (`python bot.py`). Mirá los logs hasta
+   ver `Application started`.
+
+⚠️ Solo puede haber **una** instancia del bot corriendo a la vez (Telegram lo
+exige). Si lo desplegás, apagá el que corras en tu compu.
